@@ -97,7 +97,7 @@ QString Settings::serverDnsArg() const
     if (serverDns != u"custom")
         return serverDns;
     const QStringList list = splitDns(serverDnsCustom);
-    return list.isEmpty() ? QStringLiteral("auto") : u"custom:" + list.join(u' ');
+    return list.isEmpty() ? QStringLiteral("auto") : QStringLiteral("custom:") + list.join(u' ');
 }
 
 QStringList Settings::dnsFor(const std::optional<QString> &s, const std::optional<QString> &p) const
