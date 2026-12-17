@@ -21,9 +21,13 @@ Surface {
     height: 72
     radius: M.xl
     color: Theme.surfaceContainerHigh
+    borderColor: hovered ? Theme.outlineVariant : "transparent"
+    borderWidth: hovered ? 1 : 0
+    animateColor: true
     interactive: true
     squish: true
     squishScale: 0.97
+    Behavior on opacity { NumberAnimation { duration: M.effectsMs } }
     Accessible.name: has ? (server.name || "") : Ui.tr("Выберите сервер", "Choose a server")
 
     onShownKeyChanged: {
