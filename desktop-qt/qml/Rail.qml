@@ -19,6 +19,19 @@ Item {
 
     width: 96 + 124 * wide
 
+    Rectangle {
+        anchors.fill: parent
+        color: Theme.surfaceContainerLow
+        Rectangle {
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.right: parent.right
+            width: 1
+            color: Theme.outlineVariant
+            opacity: 0.45
+        }
+    }
+
     Spring on wide {
         enabled: rail.live
         to: rail.expanded ? 1 : 0
