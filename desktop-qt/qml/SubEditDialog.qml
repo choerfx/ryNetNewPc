@@ -97,6 +97,9 @@ Dialog {
             height: Math.max(56, words.implicitHeight + 20)
             interactive: true
             radius: M.lg
+            color: Theme.surfaceContainerHigh
+            borderColor: e.split ? Theme.primary : Theme.outlineVariant
+            borderWidth: e.split ? 1 : 0.65
             Accessible.role: Accessible.CheckBox
             Accessible.name: Ui.tr("Разобрать балансеры", "Split balancers")
             Accessible.checked: e.split

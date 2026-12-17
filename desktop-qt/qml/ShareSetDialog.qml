@@ -35,6 +35,8 @@ Dialog {
             height: width
             radius: 24
             color: Theme.primaryFixed
+            border.width: 1
+            border.color: Theme.alpha(Theme.onPrimaryFixed, 0.16)
             anchors.horizontalCenter: parent.horizontalCenter
             QrCode {
                 anchors.fill: parent

@@ -115,6 +115,8 @@ Dialog {
                                     width: section.width
                                     height: Math.max(52, texts.implicitHeight + 24)
                                     color: Theme.surfaceContainerHighest
+                                    borderColor: Theme.alpha(Theme.outlineVariant, 0.4)
+                                    borderWidth: 0.55
                                     topLeftRadius: index === 0 ? Ui.outer : Ui.inner
                                     topRightRadius: topLeftRadius
                                     bottomLeftRadius: index === section.n - 1 ? Ui.outer : Ui.inner
@@ -161,6 +163,8 @@ Dialog {
                                 width: section.width
                                 height: 48
                                 color: Theme.surfaceContainerHighest
+                                borderColor: Theme.alpha(Theme.outlineVariant, 0.4)
+                                borderWidth: 0.55
                                 topLeftRadius: Ui.inner
                                 topRightRadius: Ui.inner
                                 bottomLeftRadius: Ui.outer
