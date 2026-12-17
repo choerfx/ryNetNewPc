@@ -46,7 +46,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: c.corner
+        border.width: c.selected ? 0 : area.containsMouse || c.activeFocus ? 1 : 0.6
         ColorTo on color { to: c.selected ? Theme.primary : Theme.surfaceContainerHigh }
+        ColorTo on border.color { to: c.selected ? "transparent" : area.containsMouse || c.activeFocus ? Theme.outline : Theme.alpha(Theme.outlineVariant, 0.55) }
     }
     StateLayer {
         anchors.fill: parent

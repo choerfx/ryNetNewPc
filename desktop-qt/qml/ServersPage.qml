@@ -377,6 +377,8 @@ Item {
             Pane {
                 id: side
                 anchors.fill: parent
+                border.width: 1
+                border.color: Theme.alpha(Theme.outlineVariant, 0.55)
                 opacity: Math.min(1, page.side * 1.6)
                 ServerDetails {
                     anchors.fill: parent

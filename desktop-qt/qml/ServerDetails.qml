@@ -197,6 +197,8 @@ Item {
                         width: parent.width
                         height: Math.max(48, value.implicitHeight + 24)
                         color: Theme.surfaceContainer
+                        border.width: 0.6
+                        border.color: Theme.alpha(Theme.outlineVariant, 0.35)
                         topLeftRadius: index === 0 ? M.lgPlus : M.xs
                         topRightRadius: index === 0 ? M.lgPlus : M.xs
                         bottomLeftRadius: index === d.rows.length - 1 ? M.lgPlus : M.xs
@@ -253,6 +255,8 @@ Item {
                         bottomLeftRadius: index === total - 1 ? M.lgPlus : M.xs
                         bottomRightRadius: index === total - 1 ? M.lgPlus : M.xs
                         color: chosen ? Theme.secondaryContainer : Theme.surfaceContainer
+                        borderColor: chosen ? Theme.primary : Theme.alpha(Theme.outlineVariant, 0.35)
+                        borderWidth: chosen ? 1 : 0.6
                         tint: chosen ? Theme.onSecondaryContainer : Theme.onSurface
                         interactive: modelData.supported
                         opacity: modelData.supported ? 1 : 0.38

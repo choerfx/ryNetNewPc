@@ -34,6 +34,10 @@ Item {
         anchors.fill: parent
         radius: height / 2
         color: Theme.surfaceContainerHigh
+        border.width: s.focused ? 1.4 : s.hovered ? 1 : 0.7
+        border.color: s.focused ? Theme.primary : s.hovered ? Theme.outline : Theme.alpha(Theme.outlineVariant, 0.55)
+        Behavior on border.color { ColorAnimation { duration: M.effectsMs } }
+        Behavior on border.width { NumberAnimation { duration: M.effectsMs } }
     }
     StateLayer {
         anchors.fill: parent
