@@ -104,7 +104,7 @@ jobs:
           Write-Host "MinGW bin: $mingwBin"
           Write-Host "Dependency DLLs:"
           if (Test-Path $depsBin) { Get-ChildItem $depsBin -Filter *.dll | Select-Object -ExpandProperty Name }
-          ctest --test-dir build/desktop-qt --output-on-failure
+          ctest --test-dir build/desktop-qt --output-on-failure --verbose
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Validate QML

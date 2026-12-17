@@ -38,7 +38,7 @@ Core::~Core()
         p.setProcessEnvironment(m_proc->processEnvironment());
         p.setStandardOutputFile(QProcess::nullDevice());
         p.setStandardErrorFile(Store::path(QStringLiteral("core.log")), QIODevice::Append);
-        p.start(binary(), {});
+        p.start(binary(), QProcess::splitCommand(qEnvironmentVariable("RYNET_CORE_ARGS")));
         if (p.waitForStarted(3000)) {
             p.closeWriteChannel();
             if (!p.waitForFinished(3000))
@@ -89,7 +89,7 @@ void Core::startChild(bool debug)
         if (e == QProcess::FailedToStart)
             finish();
     });
-    m_proc->start(binary(), {});
+    m_proc->start(binary(), QProcess::splitCommand(qEnvironmentVariable("RYNET_CORE_ARGS")));
 }
 
 void Core::startElevated(bool debug)

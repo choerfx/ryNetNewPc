@@ -12,6 +12,7 @@
 #include <QJsonDocument>
 #include <QScopeGuard>
 #include <QTemporaryDir>
+#include <QStandardPaths>
 #include <algorithm>
 
 QList<QVariantMap> rows(const QString &prefix = QStringLiteral("server")) {
@@ -86,12 +87,13 @@ void GridModelTests::pingSomeAndRefreshPreserveSelectionAndOtherRuns()
     QVERIFY(dir.isValid());
     const QByteArray oldConfig = qgetenv("XDG_CONFIG_HOME");
     const QByteArray oldCore = qgetenv("RYNET_CORE");
+    const QByteArray oldCoreArgs = qgetenv("RYNET_CORE_ARGS");
     const QByteArray oldLog = qgetenv("RYNET_TEST_COMMANDS");
     App *app = nullptr;
     const auto cleanup = qScopeGuard([&] {
         if (app) app->shutdown();
         for (const auto &value : {qMakePair(QByteArray("XDG_CONFIG_HOME"), oldConfig),
-                 qMakePair(QByteArray("RYNET_CORE"), oldCore), qMakePair(QByteArray("RYNET_TEST_COMMANDS"), oldLog)}) {
+                 qMakePair(QByteArray("RYNET_CORE"), oldCore), qMakePair(QByteArray("RYNET_CORE_ARGS"), oldCoreArgs), qMakePair(QByteArray("RYNET_TEST_COMMANDS"), oldLog)}) {
             if (value.second.isNull()) qunsetenv(value.first.constData());
             else qputenv(value.first.constData(), value.second);
         }
@@ -132,9 +134,17 @@ for line in sys.stdin:
     print(json.dumps(r), flush=True)
 )PY");
     script.close();
+#ifdef Q_OS_WIN
+    const QString python = QStandardPaths::findExecutable(QStringLiteral("python"));
+    QVERIFY2(!python.isEmpty(), "Python is required for the Windows fake-core integration test");
+    qputenv("RYNET_CORE", python.toUtf8());
+    qputenv("RYNET_CORE_ARGS", QStringLiteral("\"%1\"").arg(executable).toUtf8());
+#else
     QVERIFY(script.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
-    qputenv("XDG_CONFIG_HOME", dir.path().toUtf8());
     qputenv("RYNET_CORE", executable.toUtf8());
+    qunsetenv("RYNET_CORE_ARGS");
+#endif
+    qputenv("XDG_CONFIG_HOME", dir.path().toUtf8());
     qputenv("RYNET_TEST_COMMANDS", log.toUtf8());
     Sub a; a.id = QStringLiteral("A"); a.url = QStringLiteral("https://sub.example/a"); a.title = QStringLiteral("A");
     Sub b; b.id = QStringLiteral("B"); b.url = QStringLiteral("https://sub.example/b"); b.title = QStringLiteral("B");
