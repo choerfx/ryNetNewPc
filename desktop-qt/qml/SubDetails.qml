@@ -144,9 +144,9 @@ Item {
                 height: 32
                 width: expRow.implicitWidth + 24
                 radius: M.sm
-                color: alarm ? Theme.errorContainer : "transparent"
-                border.width: alarm ? 0 : 1
-                border.color: Theme.outlineVariant
+                color: alarm ? Theme.errorContainer : Theme.surfaceContainerLow
+                border.width: 1
+                border.color: alarm ? Theme.error : Theme.outlineVariant
                 Row {
                     id: expRow
                     x: 8
@@ -171,7 +171,7 @@ Item {
                 height: 32
                 width: intRow.implicitWidth + 24
                 radius: M.sm
-                color: "transparent"
+                color: Theme.surfaceContainerLow
                 border.width: 1
                 border.color: Theme.outlineVariant
                 Row {

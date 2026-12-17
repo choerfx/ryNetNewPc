@@ -73,6 +73,8 @@ Dialog {
                             width: parent.width
                             height: Math.max(52, value.implicitHeight + 16)
                             color: Theme.surfaceContainerHighest
+                            border.width: 0.6
+                            border.color: Theme.alpha(Theme.outlineVariant, 0.42)
                             topLeftRadius: index === 0 ? M.lg : M.xs
                             topRightRadius: index === 0 ? M.lg : M.xs
                             bottomLeftRadius: index === total - 1 ? M.lg : M.xs
@@ -140,6 +142,8 @@ Dialog {
             height: jsonHead.height + jsonBox.height + 12
             radius: M.lg
             color: Theme.surfaceContainerHighest
+            border.width: 1
+            border.color: Theme.alpha(Theme.outlineVariant, 0.48)
             Item {
                 id: jsonHead
                 width: parent.width

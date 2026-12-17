@@ -170,7 +170,7 @@ Rectangle {
                 id: field
                 width: parent.width
                 label: Ui.tr("Ссылка на подписку", "Subscription link")
-                bg: Theme.surface
+                bg: Theme.surfaceContainerHigh
                 onAccepted: o.go()
                 Component.onCompleted: input.forceActiveFocus()
             }

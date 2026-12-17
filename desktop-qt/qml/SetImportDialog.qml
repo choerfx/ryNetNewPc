@@ -98,6 +98,8 @@ Dialog {
                             width: Math.min(260, r.implicitWidth + 24)
                             radius: M.sm
                             color: Theme.surfaceContainerHighest
+                            border.width: 0.65
+                            border.color: Theme.alpha(Theme.outlineVariant, 0.5)
                             Row {
                                 id: r
                                 x: 8

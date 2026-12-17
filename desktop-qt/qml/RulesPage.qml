@@ -230,6 +230,8 @@ Item {
                                     groupFirst: setRow.pos === 0 || setRow.dragging
                                     groupLast: setRow.pos === setRow.count - 1 || setRow.dragging
                                     color: setRow.dragging ? Theme.mix(Theme.surfaceContainerHigh, Theme.onSurface, 0.08) : Theme.surfaceContainerHigh
+                                    borderColor: setRow.dragging ? Theme.primary : Theme.alpha(Theme.outlineVariant, 0.38)
+                                    borderWidth: setRow.dragging ? 1.5 : 0.55
                                     rightClicks: true
                                     onActivated: App.toggleSet(setRow.key)
                                     onRightClicked: (x, y) => {
