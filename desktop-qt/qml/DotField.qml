@@ -10,6 +10,9 @@ Item {
     property real reveal: phase === 0 ? 0 : 1
     property real wave: 0
     property real clock: 0
+    property color cool: Theme.primary
+    property color warm: Theme.tertiary
+    property color danger: Theme.error
 
     Behavior on reveal {
         NumberAnimation {
@@ -69,6 +72,15 @@ Item {
             const maxD = Math.sqrt(width * width + height * height)
             const waveFront = field.wave * maxD * 1.12
 
+            // Soft halo follows the actual orb center, like the Android grain home.
+            const halo = ctx.createRadialGradient(cx, cy, field.orbRadius * 0.35, cx, cy, field.orbRadius * 2.9)
+            const haloColor = field.phase === 3 ? field.danger : field.cool
+            const haloAlpha = field.phase === 1 ? 0.19 : field.phase === 2 ? 0.13 : field.phase === 3 ? 0.12 : 0.035
+            halo.addColorStop(0, Qt.rgba(haloColor.r, haloColor.g, haloColor.b, haloAlpha))
+            halo.addColorStop(1, Qt.rgba(haloColor.r, haloColor.g, haloColor.b, 0))
+            ctx.fillStyle = halo
+            ctx.fillRect(0, 0, width, height)
+
             for (let row = 0; row < rows; row++) {
                 const y = (row + 0.5) * step
                 const vertical = (y - height * 0.12) / (height * 0.82)
@@ -105,6 +117,13 @@ Item {
                         alpha = Math.min(0.82, alpha + band * 0.2)
                         if (field.wave < 1)
                             alpha *= 0.82 + 0.18 * field.wave
+                    } else if (field.phase === 3) {
+                        const pulse = 0.5 + 0.5 * Math.sin(field.clock * 5.2 + distance * 0.018)
+                        const drift = 0.018 + pulse * 0.018
+                        px += (x - cx) * drift
+                        py += (y - cy) * drift
+                        radius *= 0.82 + pulse * 0.2
+                        alpha *= 0.55 + pulse * 0.25
                     } else {
                         const disperse = Math.min(1, field.clock * 0.7)
                         px += (x - cx) * 0.025 * disperse
@@ -117,11 +136,14 @@ Item {
                         continue
 
                     const hue = Math.sin(u * Math.PI)
+                    const tint = field.phase === 3 ? field.danger : field.cool
+                    const blend = field.phase === 2 ? field.warm : tint
+                    const mix = field.phase === 2 ? 0.18 + 0.22 * hue : 0.08 + 0.12 * hue
                     ctx.beginPath()
                     ctx.fillStyle = Qt.rgba(
-                        0.66 + 0.16 * hue,
-                        0.58 + 0.12 * hue,
-                        0.98,
+                        tint.r * (1 - mix) + blend.r * mix,
+                        tint.g * (1 - mix) + blend.g * mix,
+                        tint.b * (1 - mix) + blend.b * mix,
                         alpha
                     )
                     ctx.arc(px, py, Math.min(step * 0.48, radius), 0, Math.PI * 2)

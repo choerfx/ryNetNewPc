@@ -158,7 +158,7 @@ Item {
                         anchors.fill: parent
                         z: 0
                         orbX: width / 2
-                        orbY: height * 0.36
+                        orbY: Math.max(0, (height - (stage.orb * orb.field + 4 + words.room + modeBox.height)) / 2 + stage.orb * orb.field / 2)
                         orbRadius: stage.orb * 0.5
                         phase: App.phase
                     }
