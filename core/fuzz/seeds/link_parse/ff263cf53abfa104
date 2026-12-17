@@ -1,1 +1,0 @@
-vmess://{ID}@[2001:db8::1]:8443?encryption=chacha20-poly1305&type=tcp&security=none#url

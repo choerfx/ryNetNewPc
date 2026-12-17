@@ -1,3 +1,0 @@
-PROCESS-NAME,org.telegram.messenger,PROXY
-PROCESS-NAME,com.ads,REJECT
-MATCH,DIRECT

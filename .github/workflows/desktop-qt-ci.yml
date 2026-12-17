@@ -1,0 +1,113 @@
+name: Desktop Qt CI
+
+on:
+  push:
+    branches:
+      - desktop/android-inspired-ui
+  pull_request:
+    branches:
+      - desktop/android-inspired-ui
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-qt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: Linux · Rust + Qt + tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake ninja-build pkg-config \
+            libdbus-1-dev zlib1g-dev libqrencode-dev \
+            libgl1-mesa-dev libxkbcommon-dev \
+            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 \
+            libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 \
+            libx11-xcb1 libxrender1 libxi6 libxkbcommon-x11-0 \
+            xvfb
+
+      - name: Install Qt 6.8
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: linux
+          target: desktop
+          arch: gcc_64
+          modules: 'qtdeclarative qtshadertools'
+          cache: true
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core -> target
+
+      - name: Check Rust formatting
+        working-directory: core
+        run: cargo fmt --all -- --check
+
+      - name: Check desktop Rust core
+        working-directory: core
+        run: cargo check -p rv-desktop
+
+      - name: Test desktop Rust core
+        working-directory: core
+        run: cargo test -p rv-desktop
+
+      - name: Build desktop Rust core
+        working-directory: core
+        run: cargo build --release -p rv-desktop
+
+      - name: Configure Qt application and tests
+        run: |
+          cmake -S desktop-qt -B build/desktop-qt -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DRYNET_TESTS=ON
+
+      - name: Build Qt application and test binaries
+        run: cmake --build build/desktop-qt --parallel 2
+
+      - name: Run C++ tests
+        env:
+          QT_QPA_PLATFORM: xcb
+        run: xvfb-run -a ctest --test-dir build/desktop-qt --output-on-failure
+
+      - name: Validate QML sources
+        run: |
+          qmllint -I build/desktop-qt desktop-qt/qml/*.qml
+
+      - name: Prepare build artifacts
+        if: always()
+        run: |
+          mkdir -p artifacts
+          if [ -f build/desktop-qt/rynet ]; then cp build/desktop-qt/rynet artifacts/; fi
+          if [ -f core/target/release/rynet-core ]; then cp core/target/release/rynet-core artifacts/; fi
+          if [ -d build/desktop-qt/Testing/Temporary ]; then
+            cp -r build/desktop-qt/Testing/Temporary artifacts/ctest-logs
+          fi
+
+      - name: Upload binaries and test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-linux-build-${{ github.run_number }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7
