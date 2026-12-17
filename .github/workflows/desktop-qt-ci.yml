@@ -84,7 +84,7 @@ jobs:
         shell: pwsh
         run: |
           if (-not $env:QT_ROOT_DIR) { throw "QT_ROOT_DIR was not provided by install-qt-action" }
-          cmake -S desktop-qt -B build/desktop-qt -G Ninja -DCMAKE_BUILD_TYPE=Release -DRYNET_TESTS=ON "-DCMAKE_PREFIX_PATH=$env:QT_ROOT;$env:GITHUB_WORKSPACE\deps" "-DZLIB_ROOT=$env:GITHUB_WORKSPACE\deps"
+          cmake -S desktop-qt -B build/desktop-qt -G Ninja -DCMAKE_BUILD_TYPE=Release -DRYNET_TESTS=ON "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR;$env:GITHUB_WORKSPACE\deps" "-DZLIB_ROOT=$env:GITHUB_WORKSPACE\deps"
 
       - name: Build Qt application and tests
         run: cmake --build build/desktop-qt --parallel 2
