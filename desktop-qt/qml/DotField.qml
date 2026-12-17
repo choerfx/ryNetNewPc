@@ -40,7 +40,7 @@ Item {
         id: frame
         interval: 33
         repeat: true
-        running: field.visible && (field.reveal > 0.001 || field.lens > 0.001)
+        running: field.visible && (field.reveal > 0.001 || field.lens > 0.001 || field.phase === 1 || field.phase === 2 || field.phase === 3)
         onTriggered: {
             field.clock += 0.033
             canvas.requestPaint()

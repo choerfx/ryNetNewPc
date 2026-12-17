@@ -119,6 +119,8 @@ Item {
                         height: 48 * Math.max(0, Math.min(1, open))
                         radius: M.lg
                         color: Theme.surfaceContainerHigh
+                        border.width: 1
+                        border.color: Theme.alpha(Theme.outlineVariant, 0.5)
                         clip: true
                         opacity: Math.max(0, Math.min(1, open * 1.5 - 0.5))
                         visible: open > 0.01
@@ -132,6 +134,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             name: "timer"
                             size: 20
+                            color: Theme.primary
                         }
                         T {
                             x: 48

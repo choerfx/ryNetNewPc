@@ -21,8 +21,8 @@ Surface {
     height: 72
     radius: M.xl
     color: Theme.surfaceContainerHigh
-    borderColor: hovered ? Theme.outlineVariant : "transparent"
-    borderWidth: hovered ? 1 : 0
+    borderColor: hovered || keyboardFocus ? Theme.outline : Theme.alpha(Theme.outlineVariant, 0.45)
+    borderWidth: hovered || keyboardFocus ? 1.2 : 0.7
     animateColor: true
     interactive: true
     squish: true
