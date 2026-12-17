@@ -25,6 +25,8 @@ Dialog {
         implicitHeight: 24
         radius: M.sm
         color: Theme.tertiaryContainer
+        border.width: 0.65
+        border.color: Theme.alpha(Theme.onTertiaryContainer, 0.2)
         T {
             id: label
             anchors.centerIn: parent
@@ -71,7 +73,9 @@ Dialog {
                     height: 48
                     radius: M.lg
                     interactive: true
-                    color: "transparent"
+                    color: Theme.surfaceContainerLow
+                    borderColor: group.whole ? Theme.primary : Theme.outlineVariant
+                    borderWidth: group.whole ? 1 : 0.65
                     Accessible.role: Accessible.CheckBox
                     Accessible.name: group.modelData.title
                     Accessible.checked: group.whole
@@ -110,6 +114,8 @@ Dialog {
                         height: 56
                         interactive: true
                         color: Theme.surfaceContainer
+                        borderColor: row.on ? Theme.primary : Theme.alpha(Theme.outlineVariant, 0.48)
+                        borderWidth: row.on ? 0.85 : 0.45
                         topLeftRadius: topCorner
                         topRightRadius: topCorner
                         bottomLeftRadius: bottomCorner

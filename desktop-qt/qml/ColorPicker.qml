@@ -88,6 +88,8 @@ Dialog {
                 width: parent.width
                 height: 24
                 radius: 12
+                border.width: 1
+                border.color: Theme.outlineVariant
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
                     GradientStop { position: 0 / 12; color: Theme.hct(0, 48, 60) }

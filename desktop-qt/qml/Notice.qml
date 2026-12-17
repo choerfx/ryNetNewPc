@@ -12,6 +12,8 @@ Rectangle {
     implicitHeight: label.implicitHeight + 32
     radius: M.lgPlus
     color: error ? Theme.errorContainer : Theme.secondaryContainer
+    border.width: 1
+    border.color: error ? Theme.error : Theme.alpha(Theme.onSecondaryContainer, 0.18)
 
     Icon {
         id: glyph

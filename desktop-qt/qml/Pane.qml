@@ -22,6 +22,8 @@ Rectangle {
 
     radius: Ui.compact ? 0 : M.xl
     color: Ui.compact ? "transparent" : Theme.surface
+    border.width: Ui.compact ? 0 : 1
+    border.color: Theme.outlineVariant
 
     Item {
         id: header

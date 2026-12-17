@@ -38,6 +38,8 @@ Dialog {
             height: net.implicitHeight + 32
             radius: M.xl
             color: Theme.surfaceContainer
+            border.width: 1
+            border.color: Theme.alpha(Theme.outlineVariant, 0.5)
             Column {
                 id: net
                 x: 16
@@ -138,6 +140,8 @@ Dialog {
                 height: Math.max(60, info.implicitHeight + 16)
                 interactive: true
                 color: best ? Theme.secondaryContainer : Theme.surfaceContainer
+                borderColor: best ? Theme.primary : Theme.alpha(Theme.outlineVariant, 0.48)
+                borderWidth: best ? 1 : 0.55
                 topLeftRadius: topCorner
                 topRightRadius: topCorner
                 bottomLeftRadius: bottomCorner
