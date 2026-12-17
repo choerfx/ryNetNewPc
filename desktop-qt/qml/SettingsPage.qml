@@ -166,6 +166,14 @@ Item {
                     width: 232
                     height: catColumn.height
 
+                    Rectangle {
+                        anchors.fill: parent
+                        color: Theme.surfaceContainerLow
+                        border.width: 1
+                        border.color: Theme.alpha(Theme.outlineVariant, 0.45)
+                        radius: M.xl
+                    }
+
                     NavIndicator {
                         anchors.fill: parent
                         linger: 90

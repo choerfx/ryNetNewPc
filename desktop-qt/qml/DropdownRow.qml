@@ -66,6 +66,8 @@ Column {
                     height: 52
                     interactive: true
                     color: Theme.surfaceContainerHigh
+                    borderColor: option.on ? Theme.primary : Theme.alpha(Theme.outlineVariant, 0.45)
+                    borderWidth: option.on ? 1 : 0.6
                     topLeftRadius: Ui.inner
                     topRightRadius: Ui.inner
                     bottomLeftRadius: last && d.groupLast ? Ui.outer : Ui.inner

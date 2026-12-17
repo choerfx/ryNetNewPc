@@ -41,6 +41,8 @@ Surface {
     implicitHeight: Math.max(shaped ? 72 : 56, column.implicitHeight + 32)
     interactive: true
     color: Theme.surfaceContainerHigh
+    borderColor: hovered || keyboardFocus ? Theme.outlineVariant : Theme.alpha(Theme.outlineVariant, 0.28)
+    borderWidth: hovered || keyboardFocus ? 1 : 0.55
     topLeftRadius: Math.max(0, topCorner)
     topRightRadius: Math.max(0, topCorner)
     bottomLeftRadius: Math.max(0, bottomCorner)
