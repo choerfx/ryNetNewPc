@@ -23,6 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: List available Qt MinGW modules
+        shell: pwsh
+        run: |
+          python -m pip install "aqtinstall==3.3.*"
+          python -m aqt list-qt windows desktop --modules 6.8.3 win64_mingw
+
       - name: Install Qt 6.8.3 and MinGW
         uses: jurplel/install-qt-action@v4
         with:
@@ -30,7 +36,6 @@ jobs:
           host: windows
           target: desktop
           arch: win64_mingw
-          modules: 'qtdeclarative qtshadertools'
           tools: 'tools_mingw1310'
 
       - name: Install Rust GNU target
