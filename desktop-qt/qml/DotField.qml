@@ -13,6 +13,11 @@ Item {
     property color cool: Theme.primary
     property color warm: Theme.tertiary
     property color danger: Theme.error
+    property real pointerX: -1000
+    property real pointerY: -1000
+    property real lens: 0
+
+    Behavior on lens { NumberAnimation { duration: field.lens > 0 ? 120 : 260; easing.type: Easing.OutCubic } }
 
     Behavior on reveal {
         NumberAnimation {
@@ -35,7 +40,7 @@ Item {
         id: frame
         interval: 33
         repeat: true
-        running: field.visible && field.reveal > 0.001
+        running: field.visible && (field.reveal > 0.001 || field.lens > 0.001)
         onTriggered: {
             field.clock += 0.033
             canvas.requestPaint()
@@ -52,6 +57,18 @@ Item {
             if (field.wave >= 1)
                 stop()
         }
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.NoButton
+        onPositionChanged: (mouse) => {
+            field.pointerX = mouse.x
+            field.pointerY = mouse.y
+            field.lens = 1
+        }
+        onExited: field.lens = 0
     }
 
     Canvas {
@@ -104,6 +121,15 @@ Item {
                     let py = y
                     let radius = step * 0.34 * (0.3 + 0.7 * depth) * appear
                     let alpha = (0.16 + 0.42 * depth) * appear
+                    const pointerDistance = Math.hypot(x - field.pointerX, y - field.pointerY)
+                    if (field.lens > 0.001 && pointerDistance < 112) {
+                        const near = 1 - pointerDistance / 112
+                        const focus = near * near * (3 - 2 * near) * field.lens
+                        px += (x - field.pointerX) * 0.2 * focus
+                        py += (y - field.pointerY) * 0.2 * focus
+                        radius *= 1 + 0.34 * focus
+                        alpha = Math.min(0.92, alpha + 0.24 * focus)
+                    }
                     if (field.phase === 1) {
                         const pull = 0.13 + 0.06 * Math.sin(field.clock * 2.4 + distance * 0.012)
                         px += (cx - x) * pull
