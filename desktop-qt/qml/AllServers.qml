@@ -78,12 +78,31 @@ Item {
                 visible: all.s.autoFeature === true && all.query.trim() === ""
                 width: parent.width
             }
-            T {
+            Row {
                 visible: all.pinned.length > 0
-                topPadding: 4
-                text: Ui.tr("Закреплённые · ", "Pinned · ") + all.pinned.length
-                type: "labelLarge"
-                color: Theme.primary
+                spacing: 8
+                height: 28
+                T {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Ui.tr("Закреплённые", "Pinned")
+                    type: "titleSmall"
+                    color: Theme.primary
+                }
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: pinnedCount.implicitWidth + 12
+                    height: 20
+                    radius: 10
+                    color: Theme.surfaceContainerHigh
+                    T {
+                        id: pinnedCount
+                        anchors.centerIn: parent
+                        text: String(all.pinned.length)
+                        type: "labelSmall"
+                        color: Theme.onSurfaceVariant
+                        font.features: { "tnum": 1 }
+                    }
+                }
             }
             Flow {
                 visible: all.pinned.length > 0
@@ -100,12 +119,31 @@ Item {
                     }
                 }
             }
-            T {
+            Row {
                 visible: all.pinned.length > 0 && all.rest.length > 0
-                topPadding: 4
-                text: Ui.tr("Все серверы · ", "All servers · ") + all.rest.length
-                type: "labelLarge"
-                color: Theme.primary
+                spacing: 8
+                height: 28
+                T {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Ui.tr("Все серверы", "All servers")
+                    type: "titleSmall"
+                    color: Theme.primary
+                }
+                Rectangle {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: restCount.implicitWidth + 12
+                    height: 20
+                    radius: 10
+                    color: Theme.surfaceContainerHigh
+                    T {
+                        id: restCount
+                        anchors.centerIn: parent
+                        text: String(all.rest.length)
+                        type: "labelSmall"
+                        color: Theme.onSurfaceVariant
+                        font.features: { "tnum": 1 }
+                    }
+                }
             }
             Flow {
                 width: parent.width

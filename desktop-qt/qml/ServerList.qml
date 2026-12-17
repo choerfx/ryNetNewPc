@@ -82,22 +82,51 @@ Item {
                 Component {
                     id: header
                     Item {
-                        Column {
+                        Row {
+                            x: 2
                             y: 12
-                            width: parent.width
-                            T {
-                                width: parent.width
-                                text: cell.title + "<font color=\"" + Theme.onSurfaceVariant + "\"> · " + cell.count + "</font>"
-                                textFormat: Text.StyledText
-                                type: "titleSmall"
+                            width: parent.width - 2
+                            spacing: 10
+                            Rectangle {
+                                width: 3
+                                height: 22
+                                radius: 2
                                 color: Theme.primary
+                                anchors.verticalCenter: parent.verticalCenter
                             }
-                            T {
-                                visible: cell.note !== ""
-                                width: parent.width
-                                text: cell.note
-                                type: "bodySmall"
-                                color: Theme.onSurfaceVariant
+                            Column {
+                                width: parent.width - 13
+                                spacing: 2
+                                Row {
+                                    spacing: 8
+                                    T {
+                                        text: cell.title
+                                        type: "titleSmall"
+                                        color: Theme.primary
+                                    }
+                                    Rectangle {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: countLabel.implicitWidth + 12
+                                        height: 20
+                                        radius: 10
+                                        color: Theme.surfaceContainerHigh
+                                        T {
+                                            id: countLabel
+                                            anchors.centerIn: parent
+                                            text: String(cell.count)
+                                            type: "labelSmall"
+                                            color: Theme.onSurfaceVariant
+                                            font.features: { "tnum": 1 }
+                                        }
+                                    }
+                                }
+                                T {
+                                    visible: cell.note !== ""
+                                    width: parent.width
+                                    text: cell.note
+                                    type: "bodySmall"
+                                    color: Theme.onSurfaceVariant
+                                }
                             }
                         }
                     }
