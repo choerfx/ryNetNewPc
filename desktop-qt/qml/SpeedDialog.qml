@@ -47,6 +47,8 @@ Dialog {
         bottomLeftRadius: (rows ? index === 2 : index === 0) ? big : small
         bottomRightRadius: index === 2 ? big : small
         ColorTo on color { to: active ? Theme.primaryContainer : Theme.surfaceContainerHighest; duration: M.effectsSlowMs }
+        border.width: 1
+        border.color: active ? Theme.primary : Theme.outlineVariant
 
         onActiveChanged: if (active) glyph.play()
         onValueChanged: if (value !== "") popper.animateFrom(0.6)
