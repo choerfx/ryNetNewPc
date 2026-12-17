@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: desktop-qt-windows-${{ github.ref }}
@@ -52,9 +52,23 @@ jobs:
           workspaces: |
             core -> target
 
-      - name: Check Rust formatting (non-blocking)
+      - name: Format Rust workspace
         working-directory: core
-        continue-on-error: true
+        shell: pwsh
+        run: |
+          cargo fmt --all
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add core
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "style(rust): apply rustfmt"
+            git push origin "HEAD:$env:GITHUB_REF_NAME"
+          }
+
+      - name: Check Rust formatting
+        working-directory: core
         run: cargo fmt --all -- --check
 
       - name: Check and test Rust desktop core
@@ -114,14 +128,35 @@ jobs:
           qmllint -I build/desktop-qt $qmlFiles
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Upload Windows binaries and test logs
+      - name: Deploy Qt and package Windows application
+        shell: pwsh
+        run: |
+          $dist = Join-Path $env:GITHUB_WORKSPACE "dist\rynet"
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          $windeployqt = Join-Path $env:QT_ROOT_DIR "bin\windeployqt.exe"
+          if (-not (Test-Path $windeployqt)) { throw "windeployqt not found: $windeployqt" }
+          & $windeployqt --release --compiler-runtime --qmldir "$env:GITHUB_WORKSPACE\desktop-qt\qml" --dir $dist "$env:GITHUB_WORKSPACE\build\desktop-qt\rynet.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item "build/desktop-qt/rynet.exe" $dist
+          Copy-Item "core/target/x86_64-pc-windows-gnu/release/rynet-core.exe" $dist
+          $depsBin = Join-Path $env:GITHUB_WORKSPACE "deps\bin"
+          if (Test-Path $depsBin) { Get-ChildItem $depsBin -Filter *.dll | Copy-Item -Destination $dist }
+          Write-Host "Packaged files:"
+          Get-ChildItem $dist -Recurse -File | Select-Object FullName,Length
+          foreach ($required in @("rynet.exe", "rynet-core.exe", "Qt6Core.dll", "Qt6Gui.dll", "Qt6Qml.dll", "Qt6Quick.dll")) {
+            if (-not (Test-Path (Join-Path $dist $required))) { throw "Missing runtime file: $required" }
+          }
+          foreach ($runtime in @("libgcc_s_seh-1.dll", "libstdc++-6.dll", "libwinpthread-1.dll")) {
+            if (-not (Test-Path (Join-Path $dist $runtime))) { throw "Missing MinGW runtime: $runtime" }
+          }
+
+      - name: Upload Windows package and test logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: desktop-windows-build-${{ github.run_number }}
           path: |
-            build/desktop-qt/rynet.exe
-            core/target/x86_64-pc-windows-gnu/release/rynet-core.exe
+            dist/rynet/
             build/desktop-qt/Testing/Temporary/
           if-no-files-found: warn
           retention-days: 7
