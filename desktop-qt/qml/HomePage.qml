@@ -154,6 +154,14 @@ Item {
 
                 Item {
                     id: stage
+                    DotField {
+                        anchors.fill: parent
+                        z: 0
+                        orbX: width / 2
+                        orbY: height * 0.36
+                        orbRadius: stage.orb * 0.5
+                        phase: App.phase
+                    }
                     anchors.top: alertIn.bottom
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 8
