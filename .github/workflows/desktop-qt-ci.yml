@@ -23,10 +23,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Qt 6.11.2 and MinGW
+      - name: Install Qt 6.8.3 and MinGW
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.11.2'
+          version: '6.8.3'
           host: windows
           target: desktop
           arch: win64_mingw
