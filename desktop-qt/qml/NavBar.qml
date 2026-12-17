@@ -11,7 +11,16 @@ Rectangle {
     }
 
     height: 80
-    color: Theme.surfaceContainer
+    color: Theme.surfaceContainerLow
+
+    Rectangle {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 1
+        color: Theme.outlineVariant
+        opacity: 0.45
+    }
 
     NavIndicator {
         anchors.fill: parent
