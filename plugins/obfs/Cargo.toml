@@ -1,0 +1,13 @@
+[package]
+name = "rynet-obfs"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+description = "simple-obfs (obfs-local) для ryNet: транспорт под Shadowsocks и другие протоколы"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rynet-plugin-sdk.workspace = true

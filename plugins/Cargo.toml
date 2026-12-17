@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["sdk", "wg", "tuic", "obfs", "mullvad"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+rynet-plugin-sdk = { path = "sdk" }
+rynet-wg = { path = "wg" }
+serde_json = { version = "1.0.151", default-features = false, features = ["alloc"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"

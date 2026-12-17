@@ -1,0 +1,136 @@
+{
+  "id": "dev.rynet.mullvad",
+  "name": "Mullvad VPN",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "ryNet",
+  "homepage": "https://mullvad.net",
+  "description": {
+    "ru": "Mullvad по номеру аккаунта: ключ WireGuard регистрируется сам, серверы всех городов появляются в списке",
+    "en": "Mullvad by account number: the WireGuard key registers itself and servers of every city show up in the list"
+  },
+  "kind": "tunnel",
+  "protocols": [
+    "mullvad"
+  ],
+  "schemes": [
+    "mullvad"
+  ],
+  "udp": true,
+  "servers": true,
+  "settings": [
+    {
+      "key": "server",
+      "type": "host",
+      "label": {
+        "ru": "Сервер",
+        "en": "Server"
+      }
+    },
+    {
+      "key": "server_port",
+      "type": "port",
+      "label": {
+        "ru": "Порт",
+        "en": "Port"
+      },
+      "default": 51820
+    },
+    {
+      "key": "public_key",
+      "type": "text",
+      "label": {
+        "ru": "Ключ сервера",
+        "en": "Server key"
+      }
+    },
+    {
+      "key": "relay",
+      "type": "text",
+      "label": {
+        "ru": "Имя сервера",
+        "en": "Server name"
+      }
+    }
+  ],
+  "global": [
+    {
+      "key": "account",
+      "type": "secret",
+      "icon": "key",
+      "required": true,
+      "label": {
+        "ru": "Номер аккаунта",
+        "en": "Account number"
+      },
+      "placeholder": "1234 5678 9012 3456"
+    },
+    {
+      "key": "per_city",
+      "type": "chips",
+      "icon": "list",
+      "label": {
+        "ru": "Серверы в списке",
+        "en": "Servers in the list"
+      },
+      "default": "city",
+      "choices": [
+        {
+          "value": "city",
+          "label": {
+            "ru": "По городу",
+            "en": "One per city"
+          }
+        },
+        {
+          "value": "all",
+          "label": {
+            "ru": "Все",
+            "en": "All"
+          }
+        }
+      ]
+    },
+    {
+      "key": "owned",
+      "type": "bool",
+      "icon": "shield",
+      "label": {
+        "ru": "Только свои серверы Mullvad",
+        "en": "Only servers Mullvad owns"
+      },
+      "default": false,
+      "advanced": true
+    },
+    {
+      "key": "port",
+      "type": "chips",
+      "icon": "route",
+      "label": {
+        "ru": "Порт",
+        "en": "Port"
+      },
+      "default": "51820",
+      "advanced": true,
+      "choices": [
+        {
+          "value": "51820"
+        },
+        {
+          "value": "53"
+        },
+        {
+          "value": "4000"
+        }
+      ]
+    }
+  ],
+  "permissions": {
+    "hosts": [
+      "api.mullvad.net"
+    ],
+    "storage": true,
+    "net_lan": true,
+    "memory_mb": 48
+  }
+}

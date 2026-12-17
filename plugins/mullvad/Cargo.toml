@@ -1,0 +1,16 @@
+[package]
+name = "rynet-mullvad"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+mock = []
+
+[dependencies]
+rynet-plugin-sdk.workspace = true
+rynet-wg.workspace = true

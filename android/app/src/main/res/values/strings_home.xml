@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_geo_missing">Russian site lists are not loaded: Russian sites go through the server for now</string>
+    <string name="home_geo_loading">Downloading…</string>
+    <string name="home_geo_download">Download</string>
+    <string name="home_speed">Speed</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_no_response">The server does not respond</string>
+    <string name="home_waiting_network">Waiting for network…</string>
+    <string name="home_failed">Couldn\'t connect</string>
+    <string name="home_not_connected">Not connected</string>
+    <string name="home_choose_server">Choose a server</string>
+    <string name="home_auto">auto</string>
+    <string name="home_ping_ms">%1$d ms</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="home_geo_missing">Списки российских сайтов не загружены: российские сайты пока идут через сервер</string>
+    <string name="home_geo_loading">Загрузка…</string>
+    <string name="home_geo_download">Скачать</string>
+    <string name="home_speed">Скорость</string>
+    <string name="home_settings">Настройки</string>
+    <string name="home_no_response">Сервер не отвечает</string>
+    <string name="home_waiting_network">Жду сеть…</string>
+    <string name="home_failed">Не удалось подключиться</string>
+    <string name="home_not_connected">Не подключено</string>
+    <string name="home_choose_server">Выберите сервер</string>
+    <string name="home_auto">авто</string>
+    <string name="home_ping_ms">%1$d мс</string>
+</resources>

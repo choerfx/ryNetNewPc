@@ -1,0 +1,29 @@
+{
+  "id": "dev.rynet.tuic",
+  "name": "TUIC",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "yzewe",
+  "icon": "<svg viewBox=\"0 0 24 24\"><path d=\"M7 4h14v3h-5.5v13h-3V7H7z\"/><path d=\"M2 9h4v2H2zM3 13h3v2H3zM4 17h2v2H4z\"/></svg>",
+  "homepage": "https://github.com/tuic-protocol/tuic",
+  "description": {"ru": "Подключение к серверам TUIC v5", "en": "Connects to TUIC v5 servers"},
+  "kind": "outbound",
+  "protocols": ["tuic"],
+  "schemes": ["tuic"],
+  "udp": true,
+  "settings": [
+    {"key": "address", "type": "host", "label": {"ru": "Сервер", "en": "Server"}},
+    {"key": "port", "type": "port", "label": {"ru": "Порт", "en": "Port"}},
+    {"key": "uuid", "type": "text", "label": "UUID", "placeholder": "00000000-0000-0000-0000-000000000000"},
+    {"key": "password", "type": "secret", "label": {"ru": "Пароль", "en": "Password"}},
+    {"key": "sni", "type": "text", "label": "SNI", "help": {"ru": "Имя для TLS; по умолчанию адрес сервера", "en": "TLS server name; the server address by default"}},
+    {"key": "alpn", "type": "list", "label": "ALPN", "default": ["h3"], "advanced": true},
+    {"key": "congestion_control", "type": "choice", "label": {"ru": "Управление перегрузкой", "en": "Congestion control"}, "default": "bbr", "advanced": true,
+     "choices": [{"value": "bbr", "label": "BBR"}, {"value": "cubic", "label": "CUBIC"}, {"value": "new_reno", "label": "NewReno"}]},
+    {"key": "udp_relay_mode", "type": "choice", "label": {"ru": "UDP", "en": "UDP"}, "default": "native",
+     "choices": [{"value": "native", "label": {"ru": "Датаграммы QUIC", "en": "QUIC datagrams"}}, {"value": "quic", "label": {"ru": "Потоки QUIC", "en": "QUIC streams"}}]},
+    {"key": "heartbeat_ms", "type": "int", "label": {"ru": "Heartbeat, мс", "en": "Heartbeat, ms"}, "default": 10000, "min": 0, "max": 600000, "advanced": true},
+    {"key": "verify", "type": "bool", "label": {"ru": "Проверять сертификат", "en": "Check certificate"}, "default": true, "advanced": true},
+    {"key": "pins", "type": "list", "label": {"ru": "SHA-256 сертификата", "en": "Certificate SHA-256"}, "advanced": true}
+  ]
+}

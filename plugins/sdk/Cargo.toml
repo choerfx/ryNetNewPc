@@ -1,0 +1,10 @@
+[package]
+name = "rynet-plugin-sdk"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "SDK для плагинов ryNet: функции хоста, асинхронный исполнитель, протокольные помощники"
+
+[dependencies]
+serde_json.workspace = true
+rv-plugin-abi = { path = "../../core/rv-plugin-abi" }

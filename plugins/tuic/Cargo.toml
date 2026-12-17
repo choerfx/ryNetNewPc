@@ -1,0 +1,13 @@
+[package]
+name = "rynet-tuic"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+description = "TUIC v5 для ryNet: TCP по потокам QUIC, UDP датаграммами или потоками"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rynet-plugin-sdk.workspace = true

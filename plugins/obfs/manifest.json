@@ -1,0 +1,18 @@
+{
+  "id": "dev.rynet.simple-obfs",
+  "name": "simple-obfs",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "yzewe",
+  "homepage": "https://github.com/shadowsocks/simple-obfs",
+  "description": {"ru": "Маскировка под HTTP (Upgrade) или TLS, плагин obfs-local для Shadowsocks", "en": "HTTP (Upgrade) or TLS disguise, the obfs-local plugin for Shadowsocks"},
+  "kind": "transport",
+  "carries": "stream",
+  "protocols": ["obfs-local", "simple-obfs", "obfs"],
+  "settings": [
+    {"key": "obfs", "type": "choice", "label": {"ru": "Режим", "en": "Mode"}, "default": "http",
+     "choices": [{"value": "http", "label": "HTTP"}, {"value": "tls", "label": "TLS"}]},
+    {"key": "obfs-host", "type": "text", "label": {"ru": "Хост для маскировки", "en": "Disguise host"}, "placeholder": "www.bing.com"},
+    {"key": "obfs-uri", "type": "text", "label": {"ru": "Путь (HTTP)", "en": "Path (HTTP)"}, "placeholder": "/", "advanced": true}
+  ]
+}
