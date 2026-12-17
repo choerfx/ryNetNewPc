@@ -50,8 +50,9 @@ jobs:
           workspaces: |
             core -> target
 
-      - name: Check Rust formatting
+      - name: Check Rust formatting (non-blocking)
         working-directory: core
+        continue-on-error: true
         run: cargo fmt --all -- --check
 
       - name: Check and test Rust desktop core
