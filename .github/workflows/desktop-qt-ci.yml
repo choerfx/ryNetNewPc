@@ -37,6 +37,8 @@ jobs:
           target: desktop
           arch: win64_mingw
           tools: 'tools_mingw1310'
+          modules: 'qtshadertools'
+          cache: true
 
       - name: Install Rust GNU target
         uses: dtolnay/rust-toolchain@stable
