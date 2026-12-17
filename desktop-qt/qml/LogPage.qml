@@ -346,6 +346,8 @@ Item {
                         height: Math.max(26, body.y + body.implicitHeight + 5)
                         radius: 12
                         color: level === "ERROR" ? Theme.alpha(Theme.errorContainer, 0.45) : "transparent"
+                        border.width: level === "ERROR" ? 1 : 0.55
+                        border.color: level === "ERROR" ? Theme.error : Theme.alpha(Theme.outlineVariant, 0.32)
                         transform: Translate { y: line.rise }
                         Spring on rise { id: riseSpring; to: 0; stiffness: M.spatialK; damping: 0.86 }
                         NumberAnimation {

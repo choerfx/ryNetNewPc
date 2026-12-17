@@ -101,6 +101,8 @@ Item {
                 height: 56
                 radius: 28
                 color: Theme.surfaceContainerHigh
+                border.width: input.activeFocus ? 1.5 : 0.7
+                border.color: input.activeFocus ? Theme.primary : Theme.outlineVariant
                 function go() {
                     if (input.text.trim() !== "" && !App.busy)
                         App.add(input.text.trim())
@@ -217,6 +219,8 @@ Item {
                                     anchors.fill: parent
                                     interactive: true
                                     color: entry.on ? Theme.secondaryContainer : Theme.surfaceContainer
+                                    borderColor: entry.on ? Theme.primary : Theme.alpha(Theme.outlineVariant, 0.45)
+                                    borderWidth: entry.on ? 1 : 0.6
                                     tint: entry.on ? Theme.onSecondaryContainer : Theme.onSurface
                                     topLeftRadius: Math.max(entry.r, entry.first ? 20 : 4)
                                     topRightRadius: topLeftRadius

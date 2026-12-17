@@ -23,6 +23,8 @@ Surface {
     squish: true
     squishScale: 0.98
     color: current ? Theme.secondaryContainer : Theme.surfaceContainerHigh
+    borderColor: current ? Theme.primary : Theme.alpha(Theme.outlineVariant, hovered ? 0.9 : 0.48)
+    borderWidth: current || hovered ? 1 : 0.65
     tint: current ? Theme.onSecondaryContainer : Theme.onSurface
     Accessible.name: sub.name || ""
     Accessible.description: current ? Ui.tr("Текущая", "Current") : ""

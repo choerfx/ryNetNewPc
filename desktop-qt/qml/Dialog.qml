@@ -162,6 +162,8 @@ Item {
                 anchors.fill: parent
                 radius: M.xl
                 color: Theme.surfaceContainerHigh
+                border.width: 1
+                border.color: Theme.alpha(Theme.outlineVariant, 0.55)
             }
         }
         MouseArea {
