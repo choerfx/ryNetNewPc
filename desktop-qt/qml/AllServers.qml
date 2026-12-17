@@ -121,14 +121,35 @@ Item {
                     }
                 }
             }
-            T {
+            Rectangle {
                 visible: all.query.trim() !== "" && all.entries.length === 0
                 width: parent.width
-                topPadding: 32
-                horizontalAlignment: Text.AlignHCenter
-                text: Ui.tr("Ничего не найдено", "Nothing found")
-                type: "bodyLarge"
-                color: Theme.onSurfaceVariant
+                height: 124
+                radius: M.lg
+                color: Theme.surfaceContainerLow
+
+                Column {
+                    anchors.centerIn: parent
+                    spacing: 8
+                    Icon {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        name: "search"
+                        size: 24
+                        color: Theme.onSurfaceVariant
+                    }
+                    T {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: Ui.tr("Ничего не найдено", "Nothing found")
+                        type: "titleSmall"
+                        color: Theme.onSurface
+                    }
+                    T {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: Ui.tr("Попробуйте изменить запрос", "Try changing your search")
+                        type: "bodySmall"
+                        color: Theme.onSurfaceVariant
+                    }
+                }
             }
         }
     }
