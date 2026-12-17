@@ -18,8 +18,12 @@ Surface {
     rightClicks: true
     squish: true
     color: selected ? Theme.secondaryContainer : info.focused ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh
+    borderColor: selected ? Theme.primary : hovered ? Theme.outlineVariant : "transparent"
+    borderWidth: selected ? 1.5 : hovered ? 1 : 0
+    animateColor: true
     tint: content
     opacity: info.supported === false ? 0.38 : 1
+    Behavior on opacity { NumberAnimation { duration: M.effectsMs } }
     Accessible.name: info.name || ""
     Accessible.description: info.line || ""
     Accessible.selected: selected
