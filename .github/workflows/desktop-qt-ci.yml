@@ -92,7 +92,20 @@ jobs:
         run: cmake --build build/desktop-qt --parallel 2
 
       - name: Run C++ tests
-        run: ctest --test-dir build/desktop-qt --output-on-failure
+        shell: pwsh
+        run: |
+          $qtBin = Join-Path $env:QT_ROOT_DIR "bin"
+          $mingwBin = Join-Path $env:IQTA_TOOLS "mingw1310_64\bin"
+          $depsBin = Join-Path $env:GITHUB_WORKSPACE "deps\bin"
+          $env:PATH = "$qtBin;$mingwBin;$depsBin;$env:PATH"
+          $env:QT_PLUGIN_PATH = Join-Path $env:QT_ROOT_DIR "plugins"
+          $env:QT_QPA_PLATFORM = "offscreen"
+          Write-Host "Qt bin: $qtBin"
+          Write-Host "MinGW bin: $mingwBin"
+          Write-Host "Dependency DLLs:"
+          if (Test-Path $depsBin) { Get-ChildItem $depsBin -Filter *.dll | Select-Object -ExpandProperty Name }
+          ctest --test-dir build/desktop-qt --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Validate QML
         shell: pwsh
